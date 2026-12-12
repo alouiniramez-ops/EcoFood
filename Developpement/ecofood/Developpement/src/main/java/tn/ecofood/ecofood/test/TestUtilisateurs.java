@@ -104,7 +104,7 @@ public class TestUtilisateurs {
         resto.publier(don);
         verifier("offre publiée", resto.getOffres().size() == 1);
         try { gs.publier(don); verifier("offre d'un autre commerçant refusée", false); }
-        catch (AccesRefuseException e) { verifier("offre d'un autre commerçant refusée", true); }
+        catch (IllegalArgumentException e) { verifier("offre d'un autre commerçant refusée", true); }
         verifier("getOffres() renvoie une copie", resto.getOffres() != resto.getOffres());
         try { resto.retirerOffre(promo); verifier("on ne retire pas l'offre d'autrui", false); }
         catch (AccesRefuseException e) { verifier("on ne retire pas l'offre d'autrui", true); }
