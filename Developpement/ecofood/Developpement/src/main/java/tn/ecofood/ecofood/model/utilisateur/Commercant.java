@@ -47,7 +47,7 @@ public abstract class Commercant extends Utilisateur {
 
     /** F10 : publie une offre après avoir contrôlé le compte, le propriétaire et le type. */
     public void publier(OffreAlimentaire offre)
-            throws CompteNonAutoriseException, AccesRefuseException, TypeOffreIncompatibleException {
+            throws CompteNonAutoriseException, TypeOffreIncompatibleException {
         if (offre == null) {
             throw new IllegalArgumentException("Offre nulle");
         }
@@ -58,7 +58,7 @@ public abstract class Commercant extends Utilisateur {
             throw new CompteNonAutoriseException("Votre compte commerçant n'a pas encore été validé par l'administrateur");
         }
         if (offre.getCommercant() != this) {
-            throw new AccesRefuseException("Cette offre appartient à un autre commerçant");
+            throw new IllegalArgumentException("Cette offre appartient à un autre commerçant");
         }
         if (!peutPublier(offre)) {
             throw new TypeOffreIncompatibleException("Un(e) " + getTypeEtablissement()
