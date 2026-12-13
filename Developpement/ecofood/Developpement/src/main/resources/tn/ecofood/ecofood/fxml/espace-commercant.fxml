@@ -1,110 +1,175 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="tn.ecofood.ecofood.ui.EspaceCommercantEcran" styleClass="page">
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tn.ecofood.ecofood.ui.EspaceCommercantEcran" styleClass="page" stylesheets="@../css/dashboard.css">
     <top>
-        <HBox styleClass="entete" alignment="CENTER_LEFT" spacing="12">
-            <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+        <HBox styleClass="entete" alignment="CENTER_LEFT" spacing="9">
+            <padding>
+                <Insets top="9" right="18" bottom="9" left="18"/>
+            </padding>
+            <ImageView fitWidth="60" fitHeight="46" preserveRatio="true" smooth="true">
+                <image>
+                    <Image url="@../images/logo.png"/>
+                </image>
+            </ImageView>
             <Label text="EcoFood" styleClass="titre-entete"/>
             <Label text="· Espace commerçant" styleClass="sous-titre-entete"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Button text="Actualiser" onAction="#actualiser" styleClass="bouton-entete"/>
-            <Label fx:id="utilisateurLabel" styleClass="texte-entete"/>
+            <Label fx:id="utilisateurLabel" styleClass="texte-entete,info-pill" maxWidth="150" textOverrun="ELLIPSIS" minWidth="0"/>
             <Button text="Déconnexion" onAction="#deconnecter" styleClass="bouton-entete"/>
         </HBox>
     </top>
     <center>
-        <TabPane tabClosingPolicy="UNAVAILABLE">
-            <Tab fx:id="reservationsTab" text="Réservations reçues">
-                <HBox spacing="15">
-                    <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
-                    <VBox spacing="10" HBox.hgrow="ALWAYS">
-                        <TableView fx:id="reservationsTable" VBox.vgrow="ALWAYS">
-                            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
-                            <placeholder><Label text="Aucune réservation reçue."/></placeholder>
-                            <columns>
-                                <TableColumn fx:id="colResDate" text="Date"/>
-                                <TableColumn fx:id="colResBeneficiaire" text="Bénéficiaire"/>
-                                <TableColumn fx:id="colResStatut" text="Statut"/>
-                                <TableColumn fx:id="colResTotal" text="Total"/>
-                            </columns>
-                        </TableView>
-                        <FlowPane hgap="10" vgap="8">
-                            <Button text="Démarrer la préparation" onAction="#demarrerPreparation" styleClass="bouton-principal"/>
-                            <Button text="Indiquer « Prête à récupérer »" onAction="#marquerPrete" styleClass="bouton-principal"/>
-                            <Button text="Confirmer la récupération" onAction="#confirmerRecuperation" styleClass="bouton-principal"/>
-                            <Button text="Refuser" onAction="#refuserReservation" styleClass="bouton-secondaire"/>
-                        </FlowPane>
-                        <Label fx:id="messageReservation" styleClass="succes" wrapText="true"/>
-                    </VBox>
-                    <VBox spacing="8" prefWidth="300" styleClass="carte">
-                        <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
-                        <Label text="Produits à préparer" styleClass="label-section"/>
-                        <ListView fx:id="lignesList" VBox.vgrow="ALWAYS"/>
-                    </VBox>
-                </HBox>
-            </Tab>
-
-            <Tab text="Mes offres">
-                <HBox spacing="15">
-                    <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
-                    <VBox spacing="10" HBox.hgrow="ALWAYS">
-                        <TableView fx:id="offresTable" VBox.vgrow="ALWAYS">
-                            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
-                            <placeholder><Label text="Aucune offre publiée."/></placeholder>
-                            <columns>
-                                <TableColumn fx:id="colOffTitre" text="Offre"/>
-                                <TableColumn fx:id="colOffType" text="Type"/>
-                                <TableColumn fx:id="colOffPrix" text="Prix final"/>
-                                <TableColumn fx:id="colOffStock" text="Stock"/>
-                                <TableColumn fx:id="colOffStatut" text="Statut"/>
-                            </columns>
-                        </TableView>
-                        <HBox spacing="10">
-                            <Button text="Modifier l'offre sélectionnée" onAction="#modifierOffre" styleClass="bouton-secondaire"/>
-                            <Button text="Retirer l'offre sélectionnée" onAction="#retirerOffre" styleClass="bouton-secondaire"/>
-                        </HBox>
-                        <Label text="Pour modifier : sélectionnez l'offre, changez le titre, la description ou le prix réduit dans le formulaire, puis « Modifier »." wrapText="true" styleClass="aide"/>
-                    </VBox>
-                    <ScrollPane fitToWidth="true" prefWidth="330" styleClass="carte">
-                        <VBox spacing="7">
-                            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
-                            <Label text="Publier une offre" styleClass="label-section"/>
-                            <Label fx:id="autorisationLabel" styleClass="erreur" wrapText="true"/>
-                            <ComboBox fx:id="typeCombo" maxWidth="Infinity"/>
-                            <TextField fx:id="titreField" promptText="Titre de l'offre"/>
-                            <TextField fx:id="descriptionField" promptText="Description"/>
-                            <TextField fx:id="produitField" promptText="Produit (ex. Baguette)"/>
-                            <ComboBox fx:id="categorieCombo" maxWidth="Infinity"/>
-                            <TextField fx:id="poidsField" promptText="Poids unitaire en kg (facultatif)"/>
-                            <Label text="Prix initial (DT)"/>
-                            <TextField fx:id="prixInitialField" promptText="ex. 4.500"/>
-                            <Label fx:id="prixReduitLabel" text="Prix réduit (DT)"/>
-                            <TextField fx:id="prixReduitField" promptText="ex. 2.000"/>
-                            <TextField fx:id="quantiteField" promptText="Quantité"/>
-                            <TextField fx:id="dureeField" promptText="Durée de validité (heures)"/>
-                            <Label text="Public cible"/>
-                            <ComboBox fx:id="publicCombo" maxWidth="Infinity"/>
-                            <Button fx:id="publierBtn" text="Publier" maxWidth="Infinity"
-                                    styleClass="bouton-principal" onAction="#publierOffre"/>
-                            <Label fx:id="messageOffre" styleClass="succes" wrapText="true"/>
-                        </VBox>
-                    </ScrollPane>
-                </HBox>
-            </Tab>
-
-            <Tab text="Statistiques et notifications">
-                <VBox spacing="12">
-                    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
-                    <Label fx:id="statsLabel" styleClass="stats" wrapText="true"/>
-                    <Label text="Mes notifications" styleClass="label-section"/>
-                    <ListView fx:id="notificationsList" VBox.vgrow="ALWAYS"/>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="14" right="18" bottom="14" left="18"/>
+            </padding>
+            <HBox styleClass="hero-card" spacing="16" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="12" right="20" bottom="12" left="20"/>
+                </padding>
+                <VBox spacing="3" HBox.hgrow="ALWAYS">
+                    <Label text="ESPACE COMMERÇANT" styleClass="eyebrow-chip"/>
+                    <Label text="Tableau de bord commerçant" styleClass="hero-title"/>
+                    <Label text="Gérez vos offres, les réservations reçues et votre impact." styleClass="hero-subtitle" wrapText="true"/>
                 </VBox>
-            </Tab>
-        </TabPane>
+                <VBox alignment="CENTER_RIGHT" spacing="4">
+                    <Label text="ECOFOOD" styleClass="hero-brand"/>
+                    <Label text="Mieux manger. Moins gaspiller." styleClass="hero-tagline"/>
+                </VBox>
+            </HBox>
+            <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                <Tab fx:id="reservationsTab" text="Réservations reçues">
+                    <HBox spacing="18">
+                        <padding>
+                            <Insets top="8" right="4" bottom="4" left="4"/>
+                        </padding>
+                        <VBox spacing="9" HBox.hgrow="ALWAYS" styleClass="screen-card" minWidth="0">
+                            <padding>
+                                <Insets top="13" right="14" bottom="13" left="14"/>
+                            </padding>
+                            <VBox spacing="3">
+                                <Label text="Réservations à traiter" styleClass="section-title"/>
+                                <Label text="Suivez l’état des commandes et gérez la préparation." styleClass="section-subtitle" wrapText="true"/>
+                            </VBox>
+                            <TableView fx:id="reservationsTable" VBox.vgrow="ALWAYS" minHeight="96">
+                                <columnResizePolicy>
+                                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                                </columnResizePolicy>
+                                <placeholder>
+                                    <Label text="Aucune réservation reçue."/>
+                                </placeholder>
+                                <columns>
+                                    <TableColumn fx:id="colResDate" text="Date" prefWidth="140"/>
+                                    <TableColumn fx:id="colResBeneficiaire" text="Bénéficiaire" prefWidth="180"/>
+                                    <TableColumn fx:id="colResStatut" text="Statut" prefWidth="130"/>
+                                    <TableColumn fx:id="colResTotal" text="Total" prefWidth="95"/>
+                                </columns>
+                            </TableView>
+                            <FlowPane hgap="10" vgap="10">
+                                <Button text="Démarrer la préparation" onAction="#demarrerPreparation" styleClass="bouton-principal"/>
+                                <Button text="Marquer prête" onAction="#marquerPrete" styleClass="bouton-principal"/>
+                                <Button text="Confirmer la récupération" onAction="#confirmerRecuperation" styleClass="bouton-principal"/>
+                                <Button text="Refuser" onAction="#refuserReservation" styleClass="bouton-secondaire,danger-action"/>
+                            </FlowPane>
+                            <Label fx:id="messageReservation" styleClass="screen-message" wrapText="true" minHeight="18"/>
+                        </VBox>
+                        <VBox spacing="9" prefWidth="300" styleClass="side-card" minWidth="240">
+                            <padding>
+                                <Insets top="13" right="14" bottom="13" left="14"/>
+                            </padding>
+                            <Label text="Produits à préparer" styleClass="section-title"/>
+                            <ListView fx:id="lignesList" VBox.vgrow="ALWAYS" minHeight="64"/>
+                        </VBox>
+                    </HBox>
+                </Tab>
+                <Tab text="Mes offres">
+                    <HBox spacing="18">
+                        <padding>
+                            <Insets top="8" right="4" bottom="4" left="4"/>
+                        </padding>
+                        <VBox spacing="9" HBox.hgrow="ALWAYS" styleClass="screen-card" minWidth="0">
+                            <padding>
+                                <Insets top="13" right="14" bottom="13" left="14"/>
+                            </padding>
+                            <VBox spacing="3">
+                                <Label text="Vos offres alimentaires" styleClass="section-title"/>
+                                <Label text="Consultez, modifiez ou retirez vos offres publiées." styleClass="section-subtitle" wrapText="true"/>
+                            </VBox>
+                            <TableView fx:id="offresTable" VBox.vgrow="ALWAYS" minHeight="96">
+                                <columnResizePolicy>
+                                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                                </columnResizePolicy>
+                                <placeholder>
+                                    <Label text="Aucune offre publiée."/>
+                                </placeholder>
+                                <columns>
+                                    <TableColumn fx:id="colOffTitre" text="Offre" prefWidth="165"/>
+                                    <TableColumn fx:id="colOffType" text="Type" prefWidth="115"/>
+                                    <TableColumn fx:id="colOffPrix" text="Prix final" prefWidth="85"/>
+                                    <TableColumn fx:id="colOffStock" text="Stock" prefWidth="70"/>
+                                    <TableColumn fx:id="colOffStatut" text="Statut" prefWidth="90"/>
+                                </columns>
+                            </TableView>
+                            <FlowPane hgap="8" vgap="6">
+                                <Button text="Modifier l'offre sélectionnée" onAction="#modifierOffre" styleClass="bouton-secondaire"/>
+                                <Button text="Retirer l'offre sélectionnée" onAction="#retirerOffre" styleClass="bouton-secondaire,danger-action"/>
+                            </FlowPane>
+                            <Label text="Sélectionnez une offre dans le tableau, ajustez le formulaire à droite puis validez l’action souhaitée." wrapText="true" styleClass="aide"/>
+                        </VBox>
+                        <ScrollPane fitToWidth="true" prefWidth="320" styleClass="detail-scroll" hbarPolicy="NEVER" minWidth="280">
+                            <VBox spacing="9" styleClass="screen-card">
+                                <padding>
+                                    <Insets top="13" right="14" bottom="13" left="14"/>
+                                </padding>
+                                <Label text="Publier une offre" styleClass="section-title"/>
+                                <Label fx:id="autorisationLabel" styleClass="erreur" wrapText="true"/>
+                                <ComboBox fx:id="typeCombo" maxWidth="Infinity"/>
+                                <TextField fx:id="titreField" promptText="Titre de l'offre"/>
+                                <TextField fx:id="descriptionField" promptText="Description"/>
+                                <TextField fx:id="produitField" promptText="Produit (ex. Baguette)"/>
+                                <ComboBox fx:id="categorieCombo" maxWidth="Infinity"/>
+                                <TextField fx:id="poidsField" promptText="Poids unitaire en kg (facultatif)"/>
+                                <Label text="Prix initial (DT)" styleClass="metric-title"/>
+                                <TextField fx:id="prixInitialField" promptText="ex. 4.500"/>
+                                <Label fx:id="prixReduitLabel" text="Prix réduit (DT)" styleClass="metric-title"/>
+                                <TextField fx:id="prixReduitField" promptText="ex. 2.000"/>
+                                <TextField fx:id="quantiteField" promptText="Quantité"/>
+                                <TextField fx:id="dureeField" promptText="Durée de validité (heures)"/>
+                                <Label text="Public cible" styleClass="metric-title"/>
+                                <ComboBox fx:id="publicCombo" maxWidth="Infinity"/>
+                                <Button fx:id="publierBtn" text="Publier" maxWidth="Infinity" styleClass="bouton-principal" onAction="#publierOffre"/>
+                                <Label fx:id="messageOffre" styleClass="screen-message" wrapText="true" minHeight="18"/>
+                            </VBox>
+                        </ScrollPane>
+                    </HBox>
+                </Tab>
+                <Tab text="Statistiques et notifications">
+                    <HBox spacing="18">
+                        <padding>
+                            <Insets top="8" right="4" bottom="4" left="4"/>
+                        </padding>
+                        <VBox spacing="9" prefWidth="300" styleClass="side-card" minWidth="240">
+                            <padding>
+                                <Insets top="13" right="14" bottom="13" left="14"/>
+                            </padding>
+                            <Label text="Votre impact EcoFood" styleClass="section-title"/>
+                            <Label fx:id="statsLabel" styleClass="stats" wrapText="true"/>
+                        </VBox>
+                        <VBox spacing="9" HBox.hgrow="ALWAYS" styleClass="screen-card" minWidth="0">
+                            <padding>
+                                <Insets top="13" right="14" bottom="13" left="14"/>
+                            </padding>
+                            <Label text="Mes notifications" styleClass="section-title"/>
+                            <ListView fx:id="notificationsList" VBox.vgrow="ALWAYS" minHeight="64"/>
+                        </VBox>
+                    </HBox>
+                </Tab>
+            </TabPane>
+        </VBox>
     </center>
 </BorderPane>

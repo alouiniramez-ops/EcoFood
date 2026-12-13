@@ -1,0 +1,77 @@
+/* EcoFood — Sage & Mint. Applied only by the five dashboard FXML roots. */
+.page {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-background-color: #EAF3F0;
+    -fx-base: #F0F6F3;
+    -fx-accent: #427D78;
+    -fx-focus-color: #427D78;
+    -fx-faint-focus-color: rgba(66,125,120,0.12);
+    -fx-control-inner-background: white;
+}
+.page .label { -fx-text-fill: #214B48; }
+.page .entete { -fx-background-color: white; -fx-border-color: transparent transparent #D7E5DF transparent; -fx-border-width: 0 0 1 0; }
+.page .titre-entete { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #214B48; }
+.page .sous-titre-entete { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #56736C; }
+.page .texte-entete { -fx-font-size: 12px; -fx-text-fill: #326762; }
+.page .info-pill { -fx-background-color: #EAF3F0; -fx-background-radius: 18; -fx-padding: 7 10; }
+.page .hero-card { -fx-background-color: linear-gradient(to right, #D6EAE2, #BDDDD4); -fx-background-radius: 24; }
+.page .hero-title { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #214B48; }
+.page .hero-subtitle { -fx-font-size: 13px; -fx-text-fill: #365F59; }
+.page .eyebrow-chip, .page .metric-title { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #326762; }
+.page .eyebrow-chip { -fx-background-color: rgba(255,255,255,0.65); -fx-background-radius: 20; -fx-padding: 4 9; }
+.page .hero-brand { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #326762; }
+.page .hero-tagline { -fx-font-size: 11px; -fx-text-fill: #365F59; }
+.page .screen-card, .page .side-card, .page .carte, .page .filter-card, .page .impact-strip {
+    -fx-background-color: white; -fx-background-radius: 20; -fx-border-radius: 20;
+    -fx-border-color: #D7E5DF; -fx-effect: dropshadow(gaussian, rgba(65,105,95,0.10), 15, 0.08, 0, 4);
+}
+.page .notice-card { -fx-background-color: #F0F6F3; -fx-background-radius: 16; -fx-border-radius: 16; -fx-border-color: #D7E5DF; -fx-padding: 12; }
+.page .detail-scroll, .page .detail-scroll > .viewport { -fx-background-color: transparent; -fx-padding: 0; }
+.page .section-title, .page .label-section, .page .titre-detail { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #214B48; }
+.page .section-subtitle, .page .aide, .page .texte-secondaire { -fx-font-size: 12px; -fx-text-fill: #56736C; }
+.page .prix { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #326762; }
+.page .price-highlight { -fx-background-color: #D6EAE2; -fx-background-radius: 12; -fx-padding: 10 12; }
+.page .adresse { -fx-text-fill: #326762; -fx-font-weight: bold; }
+.page .stats { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #214B48; -fx-background-color: #F0F6F3; -fx-background-radius: 12; -fx-padding: 8 12; }
+.page .erreur { -fx-text-fill: #A13D38; -fx-font-weight: bold; }
+.page .succes, .page .screen-message { -fx-text-fill: #326762; -fx-font-weight: bold; -fx-font-size: 12px; }
+.page .button { -fx-cursor: hand; }
+.page .bouton-principal { -fx-background-color: #427D78; -fx-background-radius: 13; -fx-padding: 10 14; -fx-font-weight: bold; -fx-text-fill: white; }
+.page .bouton-principal:hover { -fx-background-color: #326762; }
+.page .bouton-principal:pressed { -fx-background-color: #214B48; -fx-scale-x: 0.98; -fx-scale-y: 0.98; }
+.page .bouton-entete, .page .bouton-secondaire { -fx-background-color: white; -fx-background-radius: 12; -fx-border-radius: 12; -fx-border-color: #D4E4DE; -fx-padding: 8 12; -fx-font-weight: bold; -fx-text-fill: #214B48; }
+.page .bouton-entete:hover, .page .bouton-secondaire:hover { -fx-background-color: #D6EAE2; -fx-border-color: #427D78; }
+.page .bouton-entete:pressed, .page .bouton-secondaire:pressed { -fx-background-color: #BDDDD4; }
+.page .danger-action { -fx-text-fill: #943D38; -fx-border-color: #E6D2CD; }
+.page .danger-action:hover { -fx-background-color: #F9EBE8; -fx-border-color: #C17E73; }
+.page .button:disabled { -fx-opacity: 0.48; -fx-cursor: default; }
+.page .text-field, .page .combo-box, .page .spinner { -fx-background-color: #F0F6F3; -fx-background-radius: 12; -fx-border-radius: 12; -fx-border-color: #D7E5DF; -fx-text-fill: #214B48; -fx-prompt-text-fill: #647D76; }
+.page .text-field { -fx-padding: 9 11; }
+.page .combo-box { -fx-padding: 3; }
+.page .text-field:focused, .page .combo-box:focused, .page .spinner:focused { -fx-border-color: #427D78; -fx-background-color: white; }
+.page .spinner > .text-field { -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 6; }
+.page .spinner .increment-arrow-button, .page .spinner .decrement-arrow-button { -fx-background-color: #D6EAE2; }
+.page .combo-box .list-cell { -fx-text-fill: #214B48; }
+.page .table-view, .page .list-view { -fx-background-color: white; -fx-background-radius: 14; -fx-border-radius: 14; -fx-border-color: #D7E5DF; -fx-padding: 4; }
+.page .table-view .column-header-background { -fx-background-color: #D6EAE2; -fx-background-radius: 10 10 0 0; }
+.page .table-view .column-header, .page .table-view .filler { -fx-background-color: transparent; -fx-border-color: transparent; -fx-size: 38; }
+.page .table-view .column-header .label { -fx-text-fill: #214B48; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 3; }
+.page .table-row-cell, .page .list-view .list-cell { -fx-background-color: white; -fx-text-fill: #214B48; -fx-cell-size: 38; }
+.page .table-row-cell:odd, .page .list-view .list-cell:odd { -fx-background-color: #F5F9F7; }
+.page .table-row-cell:filled:hover, .page .list-view .list-cell:filled:hover { -fx-background-color: #EAF3F0; }
+.page .table-row-cell:filled:selected, .page .list-view .list-cell:filled:selected { -fx-background-color: #BDDDD4; -fx-text-fill: #214B48; }
+.page .table-cell, .page .table-row-cell:selected .table-cell { -fx-text-fill: #214B48; -fx-border-color: transparent; -fx-alignment: CENTER_LEFT; -fx-padding: 6 8; }
+.page .emphasis-column { -fx-text-fill: #326762; -fx-font-weight: bold; }
+.page .table-view .placeholder .label, .page .list-view .placeholder .label { -fx-text-fill: #56736C; }
+.page .tab-pane > .tab-header-area { -fx-padding: 0 0 8 0; }
+.page .tab-pane .tab-header-background { -fx-background-color: transparent; }
+.page .tab-pane .tab { -fx-background-color: #D6EAE2; -fx-background-radius: 12; -fx-padding: 8 15; -fx-background-insets: 0 5 0 0; }
+.page .tab-pane .tab:hover { -fx-background-color: #BDDDD4; }
+.page .tab-pane .tab:selected { -fx-background-color: #427D78; }
+.page .tab-pane .tab .tab-label { -fx-text-fill: #214B48; -fx-font-weight: bold; }
+.page .tab-pane .tab:selected .tab-label { -fx-text-fill: white; }
+.page .separator .line { -fx-border-color: #D7E5DF transparent transparent transparent; }
+.page .scroll-bar { -fx-background-color: transparent; }
+.page .scroll-bar .thumb { -fx-background-color: #BDDDD4; -fx-background-radius: 10; }
+.page .scroll-bar .thumb:hover { -fx-background-color: #427D78; }

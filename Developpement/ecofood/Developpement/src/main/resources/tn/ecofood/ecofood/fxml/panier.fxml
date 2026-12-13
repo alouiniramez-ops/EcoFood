@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tn.ecofood.ecofood.ui.PanierEcran" styleClass="page" stylesheets="@../css/dashboard.css">
+    <top>
+        <HBox styleClass="entete" alignment="CENTER_LEFT" spacing="9">
+            <padding>
+                <Insets top="9" right="18" bottom="9" left="18"/>
+            </padding>
+            <ImageView fitWidth="60" fitHeight="46" preserveRatio="true" smooth="true">
+                <image>
+                    <Image url="@../images/logo.png"/>
+                </image>
+            </ImageView>
+            <Label text="EcoFood" styleClass="titre-entete"/>
+            <Label text="· Mon panier" styleClass="sous-titre-entete"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="← Catalogue" onAction="#retourCatalogue" styleClass="bouton-entete"/>
+            <Label fx:id="utilisateurLabel" styleClass="texte-entete,info-pill" maxWidth="150" textOverrun="ELLIPSIS" minWidth="0"/>
+            <Button text="Déconnexion" onAction="#deconnecter" styleClass="bouton-entete"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="14" right="18" bottom="14" left="18"/>
+            </padding>
+            <HBox styleClass="hero-card" spacing="16" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="12" right="20" bottom="12" left="20"/>
+                </padding>
+                <VBox spacing="3" HBox.hgrow="ALWAYS">
+                    <Label text="MON PANIER" styleClass="eyebrow-chip"/>
+                    <Label text="Votre panier" styleClass="hero-title"/>
+                    <Label text="Vérifiez vos articles et confirmez votre réservation." styleClass="hero-subtitle" wrapText="true"/>
+                </VBox>
+                <VBox alignment="CENTER_RIGHT" spacing="4">
+                    <Label text="ECOFOOD" styleClass="hero-brand"/>
+                    <Label text="Mieux manger. Moins gaspiller." styleClass="hero-tagline"/>
+                </VBox>
+            </HBox>
+            <HBox spacing="18" VBox.vgrow="ALWAYS">
+                <VBox spacing="9" HBox.hgrow="ALWAYS" styleClass="screen-card" minWidth="0">
+                    <padding>
+                        <Insets top="13" right="14" bottom="13" left="14"/>
+                    </padding>
+                    <VBox spacing="3">
+                        <Label text="Articles sélectionnés" styleClass="section-title"/>
+                        <Label text="Toutes vos lignes de panier en un seul endroit." styleClass="section-subtitle" wrapText="true"/>
+                    </VBox>
+                    <TableView fx:id="panierTable" VBox.vgrow="ALWAYS" minHeight="96">
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                        <placeholder>
+                            <Label text="Votre panier est vide."/>
+                        </placeholder>
+                        <columns>
+                            <TableColumn fx:id="colOffre" text="Offre" prefWidth="150"/>
+                            <TableColumn fx:id="colCommerce" text="Commerce" prefWidth="120"/>
+                            <TableColumn fx:id="colQuantite" text="Quantité" prefWidth="70"/>
+                            <TableColumn fx:id="colPrixUnitaire" text="Prix unitaire" prefWidth="85"/>
+                            <TableColumn fx:id="colSousTotal" text="Sous-total" prefWidth="85"/>
+                            <TableColumn fx:id="colEtat" text="État" prefWidth="80"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+                <VBox spacing="9" prefWidth="290" styleClass="side-card" minWidth="260">
+                    <padding>
+                        <Insets top="13" right="14" bottom="13" left="14"/>
+                    </padding>
+                    <Label text="Actions rapides" styleClass="section-title"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Nouvelle quantité"/>
+                        <Spinner fx:id="quantiteSpinner" prefWidth="96"/>
+                    </HBox>
+                    <Button text="Modifier" onAction="#modifierQuantite" maxWidth="Infinity" styleClass="bouton-secondaire"/>
+                    <Button text="Retirer la ligne" onAction="#retirerLigne" maxWidth="Infinity" styleClass="bouton-secondaire,danger-action"/>
+                    <Button text="Vider le panier" onAction="#viderPanier" maxWidth="Infinity" styleClass="bouton-secondaire,danger-action"/>
+                    <Separator/>
+                    <VBox spacing="8" styleClass="notice-card">
+                        <Label text="Récapitulatif" styleClass="metric-title"/>
+                        <Label fx:id="totalLabel" styleClass="prix,price-highlight" wrapText="true"/>
+                        <Label fx:id="erreurLabel" styleClass="erreur" wrapText="true"/>
+                        <Button fx:id="confirmerBtn" text="Confirmer la réservation" maxWidth="Infinity" styleClass="bouton-principal" onAction="#confirmer" wrapText="true"/>
+                    </VBox>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tn.ecofood.ecofood.ui.CatalogueEcran" styleClass="page" stylesheets="@../css/dashboard.css">
+    <top>
+        <HBox styleClass="entete" alignment="CENTER_LEFT" spacing="9">
+            <padding>
+                <Insets top="9" right="18" bottom="9" left="18"/>
+            </padding>
+            <ImageView fitWidth="60" fitHeight="46" preserveRatio="true" smooth="true">
+                <image>
+                    <Image url="@../images/logo.png"/>
+                </image>
+            </ImageView>
+            <Label text="EcoFood" styleClass="titre-entete"/>
+            <Label text="· Catalogue" styleClass="sous-titre-entete"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="panierBtn" text="Mon panier (0)" onAction="#allerPanier" styleClass="bouton-entete"/>
+            <Button text="Mes réservations" onAction="#allerReservations" styleClass="bouton-entete"/>
+            <Label fx:id="utilisateurLabel" styleClass="texte-entete,info-pill" maxWidth="150" textOverrun="ELLIPSIS" minWidth="0"/>
+            <Button text="Déconnexion" onAction="#deconnecter" styleClass="bouton-entete"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="14" right="18" bottom="14" left="18"/>
+            </padding>
+            <VBox spacing="8">
+                <HBox styleClass="hero-card" spacing="16" alignment="CENTER_LEFT">
+                    <padding>
+                        <Insets top="12" right="20" bottom="12" left="20"/>
+                    </padding>
+                    <VBox spacing="3" HBox.hgrow="ALWAYS">
+                        <Label text="CATALOGUE" styleClass="eyebrow-chip"/>
+                        <Label text="Découvrez les offres" styleClass="hero-title"/>
+                        <Label text="Trouvez des produits à prix réduit ou solidaires près de chez vous." styleClass="hero-subtitle" wrapText="true"/>
+                    </VBox>
+                    <ImageView fitWidth="210" fitHeight="88" preserveRatio="true" smooth="true">
+                        <image>
+                            <Image url="@../images/food.jpg"/>
+                        </image>
+                    </ImageView>
+                </HBox>
+                <HBox spacing="12" alignment="CENTER_LEFT" styleClass="filter-card">
+                    <padding>
+                        <Insets top="8" right="12" bottom="8" left="12"/>
+                    </padding>
+                    <TextField fx:id="rechercheField" promptText="Rechercher une offre ou un commerce…" HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="categorieCombo" prefWidth="205"/>
+                </HBox>
+            </VBox>
+            <HBox spacing="18" VBox.vgrow="ALWAYS">
+                <VBox spacing="9" HBox.hgrow="ALWAYS" styleClass="screen-card" minWidth="0">
+                    <padding>
+                        <Insets top="13" right="14" bottom="13" left="14"/>
+                    </padding>
+                    <VBox spacing="3">
+                        <Label text="Catalogue des offres" styleClass="section-title"/>
+                        <Label text="Sélectionnez une offre pour afficher son détail à droite." styleClass="section-subtitle" wrapText="true"/>
+                    </VBox>
+                    <TableView fx:id="offresTable" VBox.vgrow="ALWAYS" minHeight="96">
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                        <placeholder>
+                            <Label text="Aucune offre disponible pour le moment."/>
+                        </placeholder>
+                        <columns>
+                            <TableColumn fx:id="colTitre" text="Offre" prefWidth="150"/>
+                            <TableColumn fx:id="colCommerce" text="Commerce" prefWidth="120"/>
+                            <TableColumn fx:id="colType" text="Type" prefWidth="100"/>
+                            <TableColumn fx:id="colPrixInitial" text="Prix initial" prefWidth="75"/>
+                            <TableColumn fx:id="colPrixFinal" text="Prix final" prefWidth="75" styleClass="emphasis-column"/>
+                            <TableColumn fx:id="colStock" text="Stock" prefWidth="50"/>
+                            <TableColumn fx:id="colFin" text="Jusqu'au" prefWidth="110"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+                <ScrollPane styleClass="detail-scroll" fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER" prefWidth="300" minWidth="265">
+                    <VBox spacing="9" prefWidth="290" styleClass="side-card" minWidth="260">
+                        <padding>
+                            <Insets top="13" right="14" bottom="13" left="14"/>
+                        </padding>
+                        <VBox spacing="6">
+                            <Label text="Détail de l’offre" styleClass="section-title"/>
+                            <Label fx:id="detailTitre" styleClass="titre-detail" wrapText="true"/>
+                            <Label fx:id="detailDescription" wrapText="true"/>
+                        </VBox>
+                        <Separator/>
+                        <VBox spacing="7">
+                            <Label fx:id="detailPrix" styleClass="prix,price-highlight" wrapText="true" maxWidth="Infinity"/>
+                            <Label fx:id="detailRetrait" wrapText="true"/>
+                            <Label fx:id="detailAdresse" styleClass="adresse" wrapText="true"/>
+                        </VBox>
+                        <Button fx:id="localiserBtn" text="Localiser le commerce" maxWidth="Infinity" styleClass="bouton-secondaire" onAction="#localiser" wrapText="true"/>
+                        <VBox spacing="8" styleClass="notice-card">
+                            <Label text="Réserver" styleClass="metric-title"/>
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="Quantité"/>
+                                <Spinner fx:id="quantiteSpinner" prefWidth="96"/>
+                            </HBox>
+                            <Button fx:id="ajouterBtn" text="Ajouter au panier" maxWidth="Infinity" styleClass="bouton-principal" onAction="#ajouterAuPanier"/>
+                            <Label fx:id="messageLabel" styleClass="screen-message" wrapText="true" minHeight="18"/>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

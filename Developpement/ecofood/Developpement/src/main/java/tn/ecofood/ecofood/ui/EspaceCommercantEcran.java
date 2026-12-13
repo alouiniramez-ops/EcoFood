@@ -112,7 +112,7 @@ public class EspaceCommercantEcran {
         }
         typeCombo.getSelectionModel().selectFirst();
 
-        if (!commercant.estAutorise()) {
+        if (!commercant.isAutorise()) {
             autorisationLabel.setText("⚠ Votre commerce attend la validation de l'administrateur.");
             publierBtn.setDisable(true);
         } else {

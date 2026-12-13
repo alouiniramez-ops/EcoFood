@@ -6,6 +6,7 @@ import tn.ecofood.ecofood.model.offre.*;
 import tn.ecofood.ecofood.model.reservation.Reservation;
 import tn.ecofood.ecofood.model.utilisateur.*;
 import tn.ecofood.ecofood.util.PasswordUtil;
+import tn.ecofood.ecofood.exception.AccesRefuseException;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -44,13 +45,22 @@ public final class DataStore {
     public static void ajouterProduit(ProduitAlimentaire p) { produits.add(p); }
 
     /** Publication directe (données de démonstration) : le commerçant publie puis l'offre entre au catalogue. */
+
     public static void publierOffre(Commercant c, OffreAlimentaire o) {
-        c.publier(o);
+        try {
+            c.publier(o);
+        } catch (AccesRefuseException e) {
+            throw new IllegalStateException(
+                    "Publication impossible", e);
+        }
+
         offres.add(o);
+
         if (!produits.contains(o.getProduit())) {
             produits.add(o.getProduit());
         }
     }
+
 
     // ---------- Recherche ----------
     /** Recherche un utilisateur par email ; null s'il n'existe pas. */

@@ -1,51 +1,94 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="tn.ecofood.ecofood.ui.MesReservationsEcran" styleClass="page">
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tn.ecofood.ecofood.ui.MesReservationsEcran" styleClass="page" stylesheets="@../css/dashboard.css">
     <top>
-        <HBox styleClass="entete" alignment="CENTER_LEFT" spacing="12">
-            <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+        <HBox styleClass="entete" alignment="CENTER_LEFT" spacing="9">
+            <padding>
+                <Insets top="9" right="18" bottom="9" left="18"/>
+            </padding>
+            <ImageView fitWidth="60" fitHeight="46" preserveRatio="true" smooth="true">
+                <image>
+                    <Image url="@../images/logo.png"/>
+                </image>
+            </ImageView>
             <Label text="EcoFood" styleClass="titre-entete"/>
             <Label text="· Mes réservations" styleClass="sous-titre-entete"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Button text="← Catalogue" onAction="#retourCatalogue" styleClass="bouton-entete"/>
-            <Label fx:id="utilisateurLabel" styleClass="texte-entete"/>
+            <Label fx:id="utilisateurLabel" styleClass="texte-entete,info-pill" maxWidth="150" textOverrun="ELLIPSIS" minWidth="0"/>
             <Button text="Déconnexion" onAction="#deconnecter" styleClass="bouton-entete"/>
         </HBox>
     </top>
     <center>
-        <VBox spacing="10">
-            <padding><Insets top="15" right="10" bottom="15" left="20"/></padding>
-            <TableView fx:id="reservationsTable" VBox.vgrow="ALWAYS">
-                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
-                <placeholder><Label text="Aucune réservation pour le moment."/></placeholder>
-                <columns>
-                    <TableColumn fx:id="colDate" text="Date"/>
-                    <TableColumn fx:id="colCommerce" text="Commerce"/>
-                    <TableColumn fx:id="colStatut" text="Statut"/>
-                    <TableColumn fx:id="colTotal" text="Total"/>
-                    <TableColumn fx:id="colEconomie" text="Économie"/>
-                </columns>
-            </TableView>
-            <HBox spacing="10" alignment="CENTER_LEFT">
-                <Button text="Annuler la réservation" onAction="#annuler" styleClass="bouton-secondaire"/>
-                <Button text="Actualiser" onAction="#actualiser" styleClass="bouton-secondaire"/>
-                <Label fx:id="messageLabel" styleClass="succes" wrapText="true"/>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="14" right="18" bottom="14" left="18"/>
+            </padding>
+            <HBox styleClass="hero-card" spacing="16" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="12" right="20" bottom="12" left="20"/>
+                </padding>
+                <VBox spacing="3" HBox.hgrow="ALWAYS">
+                    <Label text="MES RÉSERVATIONS" styleClass="eyebrow-chip"/>
+                    <Label text="Suivez vos réservations" styleClass="hero-title"/>
+                    <Label text="Retrouvez vos commandes, leur statut et vos notifications." styleClass="hero-subtitle" wrapText="true"/>
+                </VBox>
+                <VBox alignment="CENTER_RIGHT" spacing="4">
+                    <Label text="ECOFOOD" styleClass="hero-brand"/>
+                    <Label text="Mieux manger. Moins gaspiller." styleClass="hero-tagline"/>
+                </VBox>
+            </HBox>
+            <HBox spacing="18" VBox.vgrow="ALWAYS">
+                <VBox spacing="9" HBox.hgrow="ALWAYS" styleClass="screen-card" minWidth="0">
+                    <padding>
+                        <Insets top="13" right="14" bottom="13" left="14"/>
+                    </padding>
+                    <VBox spacing="3">
+                        <Label text="Historique des réservations" styleClass="section-title"/>
+                        <Label text="Vos commandes récentes et leurs économies réalisées." styleClass="section-subtitle" wrapText="true"/>
+                    </VBox>
+                    <TableView fx:id="reservationsTable" VBox.vgrow="ALWAYS" minHeight="96">
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                        <placeholder>
+                            <Label text="Aucune réservation pour le moment."/>
+                        </placeholder>
+                        <columns>
+                            <TableColumn fx:id="colDate" text="Date" prefWidth="145"/>
+                            <TableColumn fx:id="colCommerce" text="Commerce" prefWidth="160"/>
+                            <TableColumn fx:id="colStatut" text="Statut" prefWidth="120"/>
+                            <TableColumn fx:id="colTotal" text="Total" prefWidth="85"/>
+                            <TableColumn fx:id="colEconomie" text="Économie" prefWidth="85"/>
+                        </columns>
+                    </TableView>
+                    <FlowPane alignment="CENTER_LEFT" hgap="8" vgap="6">
+                        <Button text="Annuler la réservation" onAction="#annuler" styleClass="bouton-secondaire,danger-action"/>
+                        <Button text="Actualiser" onAction="#actualiser" styleClass="bouton-secondaire"/>
+                        <Label fx:id="messageLabel" styleClass="screen-message" wrapText="true" minHeight="18"/>
+                    </FlowPane>
+                </VBox>
+                <VBox spacing="12" prefWidth="305" minWidth="260">
+                    <VBox spacing="9" VBox.vgrow="ALWAYS" styleClass="side-card" minWidth="0">
+                        <padding>
+                            <Insets top="13" right="14" bottom="13" left="14"/>
+                        </padding>
+                        <Label text="Détail de la réservation" styleClass="section-title"/>
+                        <ListView fx:id="lignesList" VBox.vgrow="ALWAYS" minHeight="64"/>
+                    </VBox>
+                    <VBox spacing="9" VBox.vgrow="ALWAYS" styleClass="side-card" minWidth="0">
+                        <padding>
+                            <Insets top="13" right="14" bottom="13" left="14"/>
+                        </padding>
+                        <Label text="Notifications" styleClass="section-title"/>
+                        <ListView fx:id="notificationsList" VBox.vgrow="ALWAYS" minHeight="64"/>
+                    </VBox>
+                </VBox>
             </HBox>
         </VBox>
     </center>
-    <right>
-        <VBox spacing="8" prefWidth="340" styleClass="carte">
-            <BorderPane.margin><Insets top="15" right="20" bottom="15" left="10"/></BorderPane.margin>
-            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
-            <Label text="Détail de la réservation" styleClass="label-section"/>
-            <ListView fx:id="lignesList" prefHeight="160"/>
-            <Label text="Notifications" styleClass="label-section"/>
-            <ListView fx:id="notificationsList" VBox.vgrow="ALWAYS"/>
-        </VBox>
-    </right>
 </BorderPane>
