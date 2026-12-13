@@ -5,8 +5,7 @@ import tn.ecofood.ecofood.model.enums.PublicCible;
 import tn.ecofood.ecofood.model.offre.*;
 import tn.ecofood.ecofood.model.reservation.Reservation;
 import tn.ecofood.ecofood.model.utilisateur.*;
-import tn.ecofood.ecofood.util.PasswordUtil;
-import tn.ecofood.ecofood.exception.AccesRefuseException;
+import tn.ecofood.ecofood.exception.EcoFoodException;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -49,7 +48,7 @@ public final class DataStore {
     public static void publierOffre(Commercant c, OffreAlimentaire o) {
         try {
             c.publier(o);
-        } catch (AccesRefuseException e) {
+        } catch (EcoFoodException e) {
             throw new IllegalStateException(
                     "Publication impossible", e);
         }
@@ -113,7 +112,7 @@ public final class DataStore {
         if (utilisateurs.size() > 0) {
             return;                                 // déjà chargées
         }
-        String mdp = PasswordUtil.hacher("1234");
+        String mdp = "1234";
 
         Localisation lafayette = new Localisation("Tunis", "Tunis", "Lafayette", "12 rue de Marseille");
         Localisation ariana = new Localisation("Ariana", "Ariana", "Menzah 6", "5 avenue Hédi Nouira");
