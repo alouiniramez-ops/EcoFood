@@ -24,7 +24,7 @@ public final class Navigation {
     }
 
     public static void deconnexion() {
-        Session.deconnecter();
+        Session.fermer();
         MainApp.changerEcran("connexion.fxml");
     }
 }
