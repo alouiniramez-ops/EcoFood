@@ -68,7 +68,7 @@ public class ConnexionEcran {
         } else if (u instanceof Commercant) {
             MainApp.changerEcran("espace-commercant.fxml");
         } else if (u instanceof Beneficiaire) {
-            ouvrirCatalogue();
+            MainApp.changerEcran("catalogue.fxml");
         }
     }
 
