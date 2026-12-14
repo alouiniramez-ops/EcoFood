@@ -23,10 +23,15 @@ import java.util.ArrayList;
 public class TestServices {
     public static void main(String[] args) throws EcoFoodException {
         DataStore.chargerDonneesTest();
-        AuthService auth = new AuthService();
+        AuthService auth = new AuthService(DataStore.getUtilisateurs());
 
         // ---------- Connexion ----------
-        System.out.println("Mauvais mot de passe -> " + auth.connecter("client@ecofood.tn", "0000"));
+        try {
+            auth.connecter("client@ecofood.tn", "0000");
+            System.out.println("[Échec du test] Le mauvais mot de passe a été accepté.");
+        } catch (EcoFoodException e) {
+            System.out.println("[Mauvais mot de passe] " + e.getClass().getSimpleName() + " -> " + e.getMessage());
+        }
         Beneficiaire client = (Beneficiaire) auth.connecter("client@ecofood.tn", "1234");
         System.out.println("Connecté : " + client);
 
